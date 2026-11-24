@@ -1,60 +1,60 @@
-from Elemento import Elemento
+from elemento import Elemento
 
 class Lista:
-def __init__(self):
-self.primeiro = None
+    def __init__(self):
+        self.primeiro = None
 
-def imprimeLista(self):
-aux = self.primeiro
-if(aux != None):
-while(aux != None):
-print(aux.valor)
-aux = aux.proximo
-else:
-print("--- Lista Vazia ---")
+    def imprimeLista(self):
+        aux = self.primeiro
+    if(aux != None):
+        while(aux != None):
+            print(aux.valor)
+            aux = aux.proximo
+    else:
+        print("--- Lista Vazia ---")
 
-def adicionarElementoNoInicio(self, numero):
-aux = self.primeiro
-if(aux != None):
-e = Elemento(numero,None)
-e.proximo = self.primeiro
-self.primeiro = e
-else:
-e = Elemento(numero,None)
-self.primeiro = e
+    def adicionarElementoNoInicio(self, numero):
+        aux = self.primeiro
+    if(aux != None):
+        e = Elemento(numero,None)
+        e.proximo = self.primeiro
+        self.primeiro = e
+    else:
+        e = Elemento(numero,None)
+        self.primeiro = e
 
-def adicionarElementoAoFinal(self, numero):
-aux = self.primeiro
-if(aux != None):
-while(aux.proximo != None):
-aux = aux.proximo
-e = Elemento(numero,None)
-aux.proximo = e
-else:
-e = Elemento(numero,None)
-self.primeiro = e
+    def adicionarElementoAoFinal(self, numero):
+        aux = self.primeiro
+    if(aux != None):
+        while(aux.proximo != None):
+            aux = aux.proximo
+            e = Elemento(numero,None)
+            aux.proximo = e
+    else:
+        e = Elemento(numero,None)
+        self.primeiro = e
 
-def removerElementoNoInicio(self):
-aux = self.primeiro
-if(aux != None):
-self.primeiro = self.primeiro.proximo
-del(aux)
-else:
-print("\nA lista já está vazia!")
+    def removerElementoNoInicio(self):
+        aux = self.primeiro
+    if(aux != None):
+        self.primeiro = self.primeiro.proximo
+        del(aux)
+    else:
+        print("\nA lista já está vazia!")
 
-def removerElementoDoFinal(self):
-aux = self.primeiro
-if(aux != None):
-if(aux.proximo == None):
-del(aux)
-self.primeiro = None
-else:
-while(aux.proximo.proximo != None):
-aux = aux.proximo
-del(aux.proximo)
-aux.proximo = None
-else:
-print("\nA lista já está vazia!")
+    def removerElementoDoFinal(self):
+        aux = self.primeiro
+    if(aux != None):
+        if(aux.proximo == None):
+            del(aux)
+            self.primeiro = None
+    else:
+        while(aux.proximo.proximo != None):
+            aux = aux.proximo
+            del(aux.proximo)
+            aux.proximo = None
+        else:
+            print("\nA lista já está vazia!")
 
 #def removerQualquerElemento(self):
 
